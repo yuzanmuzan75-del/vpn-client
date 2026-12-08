@@ -30,7 +30,11 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-        coreLibraryDesugaringEnabled = true
+        // Kotlin DSL: nama propertinya isCoreLibraryDesugaringEnabled
+        // (Groovy: coreLibraryDesugaringEnabled). Nama tanpa "is"
+        // menyebabkan "Unresolved reference" di Gradle 8.11.1 —
+        // itulah penyebab run 47961217807 gagal.
+        isCoreLibraryDesugaringEnabled = true
     }
     kotlinOptions {
         jvmTarget = "17"
